@@ -95,6 +95,17 @@ clean_split_vec <- function(vec, read_split = " [:|:] ", write_split = " | ", so
     }) |>
     unlist()
 }
+#' @title clean_df_flag_vec
+#' @export
+clean_df_flag_vec <- function(v1, read_split = " [:|:] ", write_split = " | "){
+  v1 |>
+    strsplit(split = read_split) |>
+    lapply(function(E) {
+      paste0(sort(unique(drop_nas(
+        trimws(E, whitespace = "[\\h\\v]")
+      ))), collapse = write_split)
+    }) |> unlist()
+}
 #' @export
 assign_vec_in_console <- function(vec, choices, sort_type = "smart") {
   v1 <- vec |> as.character()

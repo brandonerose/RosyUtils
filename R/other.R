@@ -59,6 +59,11 @@ vec_which_duplicated <- function(vec) {
 clean_num <- function(num) {
   formatC(num, format = "d", big.mark = ",")
 }
+#' @title clean_perc
+#' @export
+clean_perc <- function(perc){
+  (perc*100) |> round(1) |> paste0("%")
+}
 #' @title size
 #' @export
 size <- function(x) {
